@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임상의학연구 플래시카드</title>
+<style>
+/* ============================================================================
+   Glass Bunny — Colors & Type
+   ----------------------------------------------------------------------------
+   Source of truth for color and type tokens. Mirrors the :root vars in the
+   reference codebase under codebase/styles.css. Import this in any artifact
+   built against the Glass Bunny brand.
+
+   The brand is "high-key, soft, translucent, iridescent". Canvas pastels are
+   wide and quiet; spectrum hues (blue / pink / violet / aqua) only appear in
+   small areas — rims, hover lights, focus rings, hero refraction.
+
+   Fonts: Inter (UI) + Fraunces (display). Variable font with optical sizing
+   — carries warmth at large sizes without looking decorative. Both loaded
+   from Google Fonts.
+============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Canvas (wide pastel backgrounds) ---------------------------------- */
+  --color-canvas-ice:       #eef5ff;
+  --color-canvas-lavender:  #e7e2ff;
+  --color-canvas-blush:     #f8d8ea;
+  --color-canvas-pearl:     #fbfcff;
+
+  /* ---- Glass spectrum (refraction accents, never as flat fills) ---------- */
+  --color-pearl:            #f8faff;
+  --color-glass-blue:       #8ec9ff;
+  --color-aqua-glow:        #a8f2f0;
+  --color-prism-pink:       #f5a7d5;
+  --color-prism-violet:     #9b8cff;
+  --color-warm-refraction:  #ffe3b5;
+  --color-deep-refraction:  #11264a;
+
+  /* ---- Text -------------------------------------------------------------- */
+  --color-text-primary:     #18243a;  /* near-black, slightly blue */
+  --color-text-secondary:   #536078;
+  --color-text-muted:       #8c96aa;
+  --color-text-on-glass:    #13213a;
+  --color-text-inverse:     #f8faff;
+
+  /* ---- Semantic / status ------------------------------------------------- */
+  --color-status-positive:  #5fb98e;
+  --color-status-warning:   #e6a85c;
+  --color-status-critical:  #d97593;
+  --color-status-info:      #6aa7e8;
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --surface-glass:          rgba(255, 255, 255, 0.46);
+  --surface-glass-strong:   rgba(255, 255, 255, 0.72);
+  --surface-glass-quiet:    rgba(255, 255, 255, 0.28);
+  --surface-tint-blue:      rgba(142, 201, 255, 0.22);
+  --surface-tint-pink:      rgba(245, 167, 213, 0.18);
+  --surface-tint-violet:    rgba(155, 140, 255, 0.20);
+  --surface-tint-aqua:      rgba(168, 242, 240, 0.22);
+
+  /* ---- Borders ----------------------------------------------------------- */
+  --border-glass:           rgba(255, 255, 255, 0.76);
+  --border-glass-cool:      rgba(142, 201, 255, 0.42);
+  --border-prism:           rgba(155, 140, 255, 0.38);
+  --border-quiet:           rgba(216, 222, 240, 0.74);
+  --border-divider:         rgba(83, 96, 120, 0.10);
+
+  /* ---- Shadows ----------------------------------------------------------- */
+  --shadow-float:           0 32px 80px rgba(83, 96, 120, 0.16);
+  --shadow-soft:            0 18px 48px rgba(83, 96, 120, 0.12);
+  --shadow-low:             0 8px 22px rgba(83, 96, 120, 0.08);
+  --shadow-rim:             inset 0 1px 1px rgba(255, 255, 255, 0.84);
+  --shadow-focus-violet:    0 0 0 4px rgba(155, 140, 255, 0.18);
+  --shadow-focus-blue:      0 0 0 4px rgba(142, 201, 255, 0.22);
+
+  /* ---- Blur -------------------------------------------------------------- */
+  --blur-glass:             24px;
+  --blur-glass-soft:        16px;
+  --blur-glow:              48px;
+
+  /* ---- Radius (stable for UI; organic for brand) ------------------------- */
+  --radius-control:         8px;
+  --radius-panel:           8px;
+  --radius-card:            12px;
+  --radius-pill:            999px;
+  --radius-orb-a:           58% 42% 46% 54% / 48% 58% 42% 52%;
+  --radius-orb-b:           42% 58% 56% 44% / 60% 44% 56% 40%;
+  --radius-orb-c:           62% 38% 54% 46% / 42% 62% 38% 58%;
+
+  /* ---- Spacing (4 / 8 base) --------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-glass:             cubic-bezier(0.32, 0.72, 0.32, 1);
+  --ease-out:               cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:          180ms;
+  --duration-normal:        320ms;
+  --duration-drift:         16s;
+
+  /* ============================================================================
+     Type — base tokens
+     -------------------------------------------------------------------------- */
+  --font-sans:              "Inter", ui-sans-serif, system-ui, -apple-system,
+                            BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display:           "Fraunces", "Inter", ui-serif, Georgia, serif;
+  --font-mono:              "JetBrains Mono", ui-monospace, SFMono-Regular,
+                            Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+  --fw-heavy:   800;
+
+  /* Type scale (rem, base 16). Headline sizes assume comfortable hero
+     spacing; clamp values are provided where applicable. */
+  --fs-display-2xl: clamp(3rem, 5.2vw + 1rem, 4.8rem);   /* h1 / hero */
+  --fs-display-xl:  clamp(2.25rem, 3vw + 1rem, 3.25rem); /* h1 / page */
+  --fs-display-lg:  2.5rem;                              /* h2 */
+  --fs-display-md:  2rem;                                /* h2 small */
+  --fs-heading:     1.5rem;                              /* h3 */
+  --fs-subheading:  1.125rem;                            /* h4 / lede */
+  --fs-body-lg:     1.0625rem;                           /* hero copy */
+  --fs-body:        1rem;                                /* body */
+  --fs-body-sm:     0.9375rem;                           /* secondary */
+  --fs-caption:     0.8125rem;
+  --fs-overline:    0.75rem;
+  --fs-mono:        0.875rem;
+
+  --lh-tight:    1.05;
+  --lh-snug:     1.2;
+  --lh-normal:   1.5;
+  --lh-relaxed:  1.7;
+
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.08em;
+  --tracking-overline:0.14em;
+}
+
+/* ============================================================================
+   Semantic typography classes
+   ----------------------------------------------------------------------------
+   Apply via class OR copy these declarations into element-specific rules.
+   The display sizes use Fraunces; the body / UI ladder uses Inter.
+============================================================================ */
+
+.t-display-2xl,
+h1.t-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-display-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.t-display-xl {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-variation-settings: "opsz" 96;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.t-display-lg,
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-display-lg);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  font-variation-settings: "opsz" 72;
+  color: var(--color-text-primary);
+}
+
+.t-heading,
+h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-snug);
+  color: var(--color-text-primary);
+}
+
+.t-subheading,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-subheading);
+  line-height: var(--lh-snug);
+  color: var(--color-text-primary);
+}
+
+.t-lede {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.t-body,
+p {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.t-body-sm,
+small {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-normal);
+  color: var(--color-text-secondary);
+}
+
+.t-caption {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+  color: var(--color-text-muted);
+}
+
+.t-overline,
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-overline);
+  line-height: 1;
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.t-mono,
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: var(--lh-normal);
+  color: var(--color-text-on-glass);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--border-quiet);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* ============================================================================
+   Recipes — drop-in classes you'll reach for repeatedly
+============================================================================ */
+
+.aurora-canvas {
+  background:
+    radial-gradient(circle at 32% 18%, rgba(245, 167, 213, 0.34), transparent 34%),
+    radial-gradient(circle at 70% 24%, rgba(168, 242, 240, 0.26), transparent 32%),
+    linear-gradient(135deg, var(--color-canvas-ice), var(--color-canvas-lavender) 52%, var(--color-canvas-blush));
+}
+
+.glass-panel {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-panel);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-soft), var(--shadow-rim);
+  backdrop-filter: blur(var(--blur-glass)) saturate(132%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(132%);
+}
+
+.glass-panel--strong {
+  background: var(--surface-glass-strong);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { min-height: 100vh; font-family: var(--font-sans);
+  background: var(--color-canvas-pearl); color: var(--color-text-primary);
+  display: flex; flex-direction: column; }
+body::before { content:""; position: fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(245,167,213,0.32), transparent 38%),
+    radial-gradient(circle at 76% 26%, rgba(168,242,240,0.26), transparent 36%),
+    radial-gradient(circle at 60% 84%, rgba(155,140,255,0.22), transparent 42%),
+    linear-gradient(135deg, var(--color-canvas-ice) 0%, var(--color-canvas-lavender) 56%, var(--color-canvas-blush) 100%); }
+.wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: var(--space-7) var(--space-5) var(--space-8);
+  flex: 1; display: flex; flex-direction: column; }
+.controls { display:flex; align-items:center; justify-content:space-between; gap: var(--space-4);
+  margin-bottom: var(--space-5); font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.controls label { display:flex; align-items:center; gap: var(--space-2); cursor:pointer; user-select:none; }
+#progress { font-weight: var(--fw-semibold); color: var(--color-prism-violet); }
+/* 덱: 한 번에 한 장 */
+.deck { position: relative; flex: 1; display:flex; align-items:center; justify-content:center; min-height: 48vh; }
+.card { display:none; width:100%; cursor:pointer; perspective:1500px; }
+.card.active { display:block; }
+.card .inner { position:relative; transform-style:preserve-3d;
+  transition: transform var(--duration-normal) var(--ease-glass); min-height: 600px; }
+.card.flipped .inner { transform: rotateX(180deg); }
+.face { position:absolute; inset:0; backface-visibility:hidden; overflow:auto;
+  display:flex; flex-direction:column; justify-content:center; gap: var(--space-4); padding: 56px 52px;
+  border:1px solid var(--border-glass); border-radius: var(--radius-card); background: var(--surface-glass);
+  box-shadow: var(--shadow-soft), var(--shadow-rim);
+  backdrop-filter: blur(var(--blur-glass)) saturate(132%); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(132%); }
+.face.back { transform: rotateX(180deg); background: var(--surface-glass-strong); }
+.qmeta { display:flex; gap: var(--space-2); align-items:center; position:absolute; top: var(--space-4); left: var(--space-5); }
+.tag { font-size: var(--fs-overline); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-wide);
+  text-transform: uppercase; padding: 3px 10px; border-radius: var(--radius-pill);
+  background: var(--surface-tint-violet); color: var(--color-prism-violet); }
+.tag.imp { background: var(--surface-tint-pink); color: var(--color-status-critical); }
+.face .txt { font-size: var(--fs-display-md); line-height: var(--lh-snug); font-weight: var(--fw-semibold);
+  color: var(--color-text-primary); text-wrap: balance;
+  word-break: keep-all; overflow-wrap: break-word; }
+.face.back .txt { font-size: var(--fs-heading); font-weight: var(--fw-regular);
+  color: var(--color-text-secondary); line-height: var(--lh-relaxed); text-wrap: pretty; }
+.flip-hint { position:absolute; bottom: var(--space-4); right: var(--space-5);
+  font-size: var(--fs-caption); color: var(--color-text-muted); }
+/* 내비 */
+.nav { display:flex; align-items:center; justify-content:center; gap: var(--space-5); margin-top: var(--space-6); }
+.nav button { font: inherit; cursor:pointer; border:1px solid var(--border-glass-cool);
+  background: var(--surface-glass-strong); color: var(--color-text-on-glass); font-weight: var(--fw-semibold);
+  border-radius: var(--radius-pill); padding: 10px 24px; box-shadow: var(--shadow-low);
+  backdrop-filter: blur(var(--blur-glass-soft)); -webkit-backdrop-filter: blur(var(--blur-glass-soft)); }
+.nav button:disabled { opacity: 0.4; cursor: default; }
+.keyhint { text-align:center; margin-top: var(--space-4); font-size: var(--fs-caption); color: var(--color-text-muted); }
+kbd { font-family: var(--font-mono); font-size: var(--fs-caption);
+  background: rgba(255,255,255,0.62); border:1px solid var(--border-quiet); border-radius:6px; padding:1px 6px; }
+/* cloze */
+.card.cloze .face .txt { font-size: var(--fs-heading); font-weight: var(--fw-medium); line-height: var(--lh-relaxed); }
+.cloze-blank { display:inline-block; min-width: 2.4em; text-align:center; padding: 0 8px; border-radius: var(--radius-pill);
+  background: var(--surface-tint-violet); color: var(--color-prism-violet); font-weight: var(--fw-semibold);
+  border: 1px dashed var(--border-prism); }
+.cloze-reveal { background: var(--surface-tint-aqua); color: var(--color-text-on-glass); font-weight: var(--fw-semibold);
+  border-radius: 6px; padding: 0 6px; }
+.hint { font-size: var(--fs-body-sm); color: var(--color-text-muted); margin-top: var(--space-3); }
+
+</style></head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <label><input type="checkbox" id="impToggle"> 중요한 카드만</label>
+    <span id="progress">0 / 47</span>
+  </div>
+  <div class="deck" id="deck">
+    
+      <article class="card" id="f001" data-i="0" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Babbage가 분류한 학술적 사기(scientific fraud)의 3유형은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) forging — 위조<br>(2) cooking — 조작<br>(3) trimming — 다듬기</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f002" data-i="1" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Babbage가 저서 《Reflections on the decline of science in England》에서 영국 과학 쇠퇴의 원인으로 지목한 것은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">학술적 사기(연구윤리 위반)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f003" data-i="2" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Charles Babbage(1791-1871)의 연구 분야는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">수학 · 컴퓨터과학 · 분석철학 · 공학</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f004" data-i="3" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">최초의 복제동물(복제양)을 보고한 논문의 제목과 출처는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">《Viable offspring derived from fetal and adult mammalian cells》<br>— Ian Wilmut et al., Nature, 1997</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f005" data-i="4" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">Replication에서 cloning과 duplication의 차이는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">(1) cloning = 유전정보만 복제<br>→ 별개의 인격으로 인정(≈일란성 쌍둥이)<br>(2) duplication = 경험·기억·신체상태까지 복제<br>→ identity 개념의 붕괴 가능성</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f006" data-i="5" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Authorship 자격이 인정되는 사람은? (예시 포함)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구에 중요한 공헌을 한 사람<br>(1) 연구 개념·설계 참여<br>(2) 데이터 수집·해석<br>(3) 발표 초안 작성<br>(4) 발표 최종본 승인</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f007" data-i="6" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Authorship 자격이 없어 acknowledgement(감사의 글) 대상이 되는 경우는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) 단순 재정 취득<br>(2) 자료수집<br>(3) 일반적인 감독의 역할</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f008" data-i="7" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">JCO(Journal of Clinical Oncology) authorship section 1 (최소 1개 충족)의 세 항목은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) conception and design<br>(2) collection and assembly of data<br>(3) data analysis and interpretation</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f009" data-i="8" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">JCO authorship에서 (필수인) section 2와 section 3은 각각 무엇인가?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) section 2 = manuscript writing<br>(2) section 3 = final approval of manuscript</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f010" data-i="9" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">ICMJE authorship 4조건은? (모두 충족해야 저자, 일부만 충족하면?)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) 학술적 개념·계획 또는 자료의 수집·분석·해석에 상당한 공헌<br>(2) 논문 작성 또는 중요한 내용 수정<br>(3) 출간된 원고의 최종 승인<br>(4) 이의제기에 성실히 대응할 의무 (= 정확성·완결성에 대한 책임, accountability)<br>→ 일부만 충족하면 저자가 아닌 acknowledgement 대상</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f011" data-i="10" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구윤리 관련 국내 단체는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) NRF(연구윤리교육포털)<br>(2) 대한의학학술지편집인협의회</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f012" data-i="11" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구윤리 관련 국제 단체·감시 기구는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) ICMJE (International Committee of Medical Journal Editors)<br>(2) Retraction Watch</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f013" data-i="12" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Retraction Watch 신고로 논문이 철회된, 강의에서 언급된 노벨상 수상자는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">Gregg Semenza</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f014" data-i="13" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구윤리의 정의는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구행위와 결과에 신뢰와 권위를 부여하기 위한 규범.<br>연구진행과정·주제선정·결과처리·결과보고·성과·저작권까지<br>전 과정과 관련되는 윤리</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f015" data-i="14" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구윤리가 다루는 범위 5가지는? (가장 시비가 많은 항목은?)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) 연구수행절차의 성실성<br>(2) 연구자의 사회적 책임<br>(3) 실험실 문화의 민주성<br>(4) 연구공로 배분의 공정성 ← 가장 시비가 많음<br>(5) 피실험자(인간) 보호</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f016" data-i="15" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구윤리의 쟁점 영역들은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) 연구진행과정 (성실성)<br>(2) 실험실 운영 (분위기·권위·차별)<br>(3) 연구결과 출판 (공로배분·저자표시, 전공별 관행 차이)<br>(4) 임상연구윤리 (informed consent)<br>(5) 사회적 책임 (공공성)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f017" data-i="16" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">연구노트는 법적 공신력을 갖는 문서다. 필기·수정 관련 주의점은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">(1) 지워지지 않는 필기구 사용<br>(2) 인위적인 수정 금지 (예: 수정테이프)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f018" data-i="17" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">연구노트에 반드시 기록해야 할 항목은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">(1) 이름  (2) 서명  (3) 날짜<br>(4) 연구기관명  (5) 프로젝트명  (6) 각 쪽 번호</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f019" data-i="18" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">연구노트의 법적 효력 요건이 되는 &#x27;증인 서명&#x27;이란?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">연구의 기본 지식은 있지만 이 연구에 참여하지 않은 증인이 한 기록</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f020" data-i="19" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구노트의 소유권은 누구에게 있는가?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">프로젝트의 주관기관<br>(다만 비밀유지 계약 후 복사물 대여는 가능)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f021" data-i="20" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">교신저자(corresponding author)의 역할은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">대표 책임자이자 연락 창구<br>(1) 연구 전체 설계·총괄<br>(2) 외부와 연락<br>(3) 논문 전체의 무결성(integrity) 보증</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f022" data-i="21" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">논문 작성과 관련된 &#x27;모든 책임&#x27;은 최종적으로 누구에게 있는가?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">교신저자(corresponding author)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f023" data-i="22" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">부당한 저자 표시(Inappropriate Authorship)의 두 유형은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) 유령저자(ghost author): 실질 기여가 있는데 누락<br>(2) 명예·선물저자(honorary·gift author): 기여가 없는데 등재<br>→ 협의 없는 저자 등재 = 연구진실성 위반</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f024" data-i="23" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">[함정] 학위논문에 먼저 싣고 같은 내용을 학술지에 게재하면, 곧바로 &#x27;부당한 중복게재(연구부정행위)&#x27;로 단정할 수 있는가?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">단정할 수 없다 (오답 가능).<br>(1) 학위논문은 통상 중복게재(self-plagiarism)의 예외로 인정<br>(2) 출판 순서는 분쟁 차원일 뿐, 부정행위로 단정 X<br>※ 학위논문은 기획·수행·작성 과정 자체가 학습<br>→ 타인의 완성 성과 사용은 본질과 충돌</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f025" data-i="24" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">연구진실성(Research Integrity)의 핵심 &#x27;FFP&#x27;와 포괄 범위는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span><span class="tag imp">중요</span></div>
+            <div class="txt">FFP (모든 원칙의 상위 우산 개념):<br>(1) Fabrication — 위조<br>(2) Falsification — 변조<br>(3) Plagiarism — 표절<br>→ 여기에 부당한 저자 표시·부당한 중복게재까지 포함하는<br>   광의의 연구부정행위 전반을 포괄</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f026" data-i="25" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">공동연구의 분쟁을 막는 사전 장치 — COI, 기여 명시, 사전 합의란?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">(1) 이해상충(COI): 양립 어려운 두 역할 보유 → 객관성 훼손<br>   (재정적 충돌 + 역할 충돌 role conflict)<br>(2) 기여 명시: CRediT taxonomy(14개 역할), 추가저자는 직접 소명<br>(3) 사전 합의: 역할·저자순서·데이터·출판경로를<br>   착수 전 문서화 (분쟁 원인 = 사전 협의의 부재)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f027" data-i="26" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">공동연구 데이터·결과물을 둘러싼 원칙<br>— 소유권, 재사용, 귀속, 절차란?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 1</span></div>
+            <div class="txt">(1) 데이터 소유권: 기여한 공동연구진의 공동 자산<br>   (동의 없이 전용 불가)<br>(2) 재사용 권한: 범위를 사전 명시 (불분명 시 분쟁 재발)<br>(3) 결과물 귀속: 어디에 먼저 실리느냐로 권리가 달라짐<br>   → 단계마다 협의<br>(4) 절차적 정당성: 합리적·문서화 가능한 절차 (투명성 = 책무)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f035" data-i="27" data-imp="0">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span></div>
+            <div class="txt">Ion channel 연구로 1963년 노벨상을 받은 세 사람(SVERIGE 우표)은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span></div>
+            <div class="txt">J. Eccles, A. Hodgkin, A. Huxley</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f036" data-i="28" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">ARPKD의 원인 단백질은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">fibrocystin</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f037" data-i="29" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">fibrocystin 이상으로 생기는 다낭성 신질환은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">ARPKD (상염색체 열성 다낭성 신질환)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f038" data-i="30" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">ADPKD의 원인 단백질은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">polycystin-1 (aka TRPP1), polycystin-2 (aka TRPP2)<br>cf. ARPKD = fibrocystin</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f039" data-i="31" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">long-QT syndrome의 관련 채널 유전자는? (강의 예시)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">KCNH2</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f040" data-i="32" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">Bartter syndrome의 관련 채널은? (강의 예시)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">ROMK</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f041" data-i="33" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">Cystic fibrosis의 원인 채널은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">CFTR</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f042" data-i="34" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">Diabetes insipidus와 관련된 채널은? (강의 예시)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">AQP2</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f043" data-i="35" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">[복습] channelopathy — 대표 6가지의 질환 ↔ 단백질/채널을 모두 떠올려 보라.</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) ARPKD — fibrocystin<br>(2) ADPKD — polycystin-1·2<br>(3) long-QT — KCNH2<br>(4) Bartter — ROMK<br>(5) cystic fibrosis — CFTR<br>(6) diabetes insipidus — AQP2</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f044" data-i="36" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">patch clamp 기법과 관련된 연구자는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">Erwin Neher, Bert Sakmann</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f045" data-i="37" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">AQP(aquaporin)와 관련해 강의록에 적힌 연구자는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">Roderick MacKinnon (강의록 표기)<br><br>※ 실제로는 aquaporin 발견·노벨상(2003) = Peter Agre이고,<br>   MacKinnon은 K⁺ 채널(KcsA) 구조로 공동 수상<br>   → 강의록 표기와 실제 사실이 다름. 시험은 강의록 기준일 수 있음</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f046" data-i="38" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">&#x27;Pathophysiology of stone formation in dietary protein excess&#x27; 연구의 주제(가설)는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">increased acid load → ↑urine Ca 의 기전<br>(산 부하 증가가 소변 칼슘을 늘린다)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f047" data-i="39" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">이 연구에서 ECaC의 활성을 측정한 방법은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">patch clamp를 활용해<br>pH를 바꿔가며 ECaC의 inward current를 측정</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f048" data-i="40" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">pH와 ECaC inward current(→Ca 재흡수)의 관계(결과)는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">↓pH(산성) → ECaC inward current ↓ → Ca 재흡수 ↓</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f049" data-i="41" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">산이 ECaC를 억제하는 기전 가설 두 가지(direct vs indirect)는?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) direct effect: proton이 채널에 직접 결합해 활성 억제<br>(2) indirect effect: 다른 단백질(들)을 경유한 억제</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f050" data-i="42" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">pH 변화에 따라 protonation state가 크게 변하는 아미노산들은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">(1) aspartic acid  (2) glutamic acid  (3) histidine<br>(4) lysine  (5) cystine  (6) tyrosine</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f051" data-i="43" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">ECaC의 proton sensor로 특정된 잔기는? (검토된 후보 위치들은?)</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">특정된 위치 = E522<br>후보 위치: H509, E515, D516, E522<br>(아미노산 치환 변이체로 검증)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card" id="f052" data-i="44" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">E522가 proton sensor임을 검증한 실험 방법은?</div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag imp">중요</span></div>
+            <div class="txt">해당 잔기를 cysteine으로 mutation한 뒤<br>MTS로 처리하여 검증 (disulfide bond 형성 여부)</div>
+          </div>
+        </div>
+      </article>
+      <article class="card cloze" id="f053" data-i="45" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag">CLOZE</span><span class="tag imp">중요</span></div>
+            <div class="txt">↓pH → <span class="cloze-blank">[ ? ]</span> glutamate(4th transmembrane domain)에서 conformational change<br>→ ECaC inhibition → Ca 재흡수↓<div class="hint">힌트: proton sensor로 특정된 잔기</div></div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag">CLOZE</span><span class="tag imp">중요</span></div>
+            <div class="txt">↓pH → <span class="cloze-reveal">E522</span> glutamate(4th transmembrane domain)에서 conformational change<br>→ ECaC inhibition → Ca 재흡수↓</div>
+          </div>
+        </div>
+      </article>
+      <article class="card cloze" id="f054" data-i="46" data-imp="1">
+        <div class="inner">
+          <div class="face front">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag">CLOZE</span><span class="tag imp">중요</span></div>
+            <div class="txt">↓pH → E522 glutamate(4th transmembrane domain)에서 <span class="cloze-blank">[ ? ]</span><br>→ ECaC inhibition → Ca 재흡수↓<div class="hint">힌트: E522에서 일어나는 구조 변화</div></div>
+            <div class="flip-hint">클릭 · Space 로 뒤집기</div>
+          </div>
+          <div class="face back">
+            <div class="qmeta"><span class="tag">강의 2</span><span class="tag">CLOZE</span><span class="tag imp">중요</span></div>
+            <div class="txt">↓pH → E522 glutamate(4th transmembrane domain)에서 <span class="cloze-reveal">conformational change</span><br>→ ECaC inhibition → Ca 재흡수↓</div>
+          </div>
+        </div>
+      </article>
+  </div>
+  <div class="nav">
+    <button type="button" id="btn-prev">← 이전</button>
+    <button type="button" id="btn-flip">뒤집기</button>
+    <button type="button" id="btn-next">다음 →</button>
+  </div>
+  <div class="keyhint"><kbd>←</kbd>/<kbd>→</kbd> 이동 · <kbd>Space</kbd>/<kbd>Enter</kbd> 뒤집기 · 카드 클릭으로도 뒤집기</div>
+</div>
+<script>
+const cards = Array.from(document.querySelectorAll('.card'));
+let order = [], pos = 0, importantOnly = false;
+function rebuild() {
+  order = cards.map((_, i) => i).filter(i => !importantOnly || cards[i].dataset.imp === '1');
+  if (!order.length) order = cards.map((_, i) => i);   // 중요 카드 없으면 전체로 폴백
+  pos = 0; show();
+}
+function show() {
+  cards.forEach(c => c.classList.remove('active', 'flipped'));
+  if (!order.length) return;
+  cards[order[pos]].classList.add('active');
+  document.getElementById('progress').textContent = (pos + 1) + ' / ' + order.length;
+}
+function flip() { if (order.length) cards[order[pos]].classList.toggle('flipped'); }
+function next() { if (order.length) { pos = (pos + 1) % order.length; show(); } }            // 마지막 → 처음으로 순환
+function prev() { if (order.length) { pos = (pos - 1 + order.length) % order.length; show(); } }  // 처음 → 마지막으로 순환
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+});
+cards.forEach(c => c.addEventListener('click', flip));
+document.getElementById('btn-flip').addEventListener('click', flip);
+document.getElementById('btn-next').addEventListener('click', next);
+document.getElementById('btn-prev').addEventListener('click', prev);
+document.getElementById('impToggle').addEventListener('change', e => { importantOnly = e.target.checked; rebuild(); });
+rebuild();
+</script>
+</body></html>
